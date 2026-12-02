@@ -1,0 +1,77 @@
+/* ==========================================================================
+   CINF USS — Tiles de Logotipos Reales de Herramientas
+   Archivo: assets/css/components/icon-tiles.css
+   ========================================================================== */
+
+@layer components {
+  .ic {
+    --ic-s: 24px;
+    display: inline-block;
+    flex: none;
+    height: var(--ic-s);
+    width: auto;
+    max-width: none;
+    vertical-align: middle;
+    object-fit: contain;
+  }
+
+  .ic-16 { --ic-s: 16px; }
+  .ic-20 { --ic-s: 20px; }
+  .ic-24 { --ic-s: 24px; }
+  .ic-28 { --ic-s: 28px; }
+  .ic-32 { --ic-s: 32px; }
+  .ic-36 { --ic-s: 36px; }
+  .ic-40 { --ic-s: 40px; }
+  .ic-48 { --ic-s: 48px; }
+  .ic-56 { --ic-s: 56px; }
+
+  .ic-svg {
+    width: var(--ic-s);
+  }
+
+  .ic-tile {
+    --tile: 40px;
+    --tile-bg: color-mix(in oklab, var(--cinf-white) 72%, var(--bg));
+    --tile-line: var(--line);
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--tile);
+    height: var(--tile);
+    border-radius: calc(var(--tile) * 0.28);
+    background: var(--tile-bg);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--tile-line),
+      0 1px 2px color-mix(in oklab, var(--ink) 7%, transparent);
+  }
+
+  .ic-tile > .ic {
+    --ic-s: calc(var(--tile) * 0.6);
+  }
+
+  .ic-tile > img.ic {
+    width: var(--ic-s);
+    object-fit: contain;
+  }
+
+  .ic-tile > img.ic.ic-land,
+  .ic-tile > .ic-svg.ic-land {
+    width: calc(var(--tile) * 0.7);
+    height: auto;
+    max-height: 80%;
+  }
+
+  .ic-tile > img.ic.ic-tall,
+  .ic-tile > .ic-svg.ic-tall {
+    height: calc(var(--tile) * 0.68);
+    width: auto;
+    max-width: 80%;
+  }
+
+  .ic-tile--24 { --tile: 24px; }
+  .ic-tile--32 { --tile: 32px; }
+  .ic-tile--40 { --tile: 40px; }
+  .ic-tile--48 { --tile: 48px; }
+  .ic-tile--56 { --tile: 56px; }
+  .ic-tile--72 { --tile: 72px; }
+}

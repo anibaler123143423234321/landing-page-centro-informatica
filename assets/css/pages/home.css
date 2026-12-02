@@ -1,0 +1,205 @@
+/* ==========================================================================
+   CINF USS — Portada Principal (index.html)
+   Archivo: assets/css/pages/home.css
+   Cero !important, CSS Grid nativo, 1 pantalla sin desbordamiento.
+   ========================================================================== */
+
+@layer pages {
+  .cinf-portal {
+    padding: 44px 0 72px;
+    background: var(--cinf-soft);
+  }
+
+  .cinf-portal__head {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .cinf-portal__eyebrow {
+    display: inline-block;
+    font-family: var(--cinf-accent-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--cinf-orange);
+    margin-bottom: 6px;
+  }
+
+  .cinf-portal__title {
+    font-family: var(--cinf-heading);
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.18;
+    font-weight: 700;
+    color: var(--cinf-navy);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Rejilla de 3 tarjetas de servicios destacados */
+  .cinf-portal__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  .cinf-service-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px 20px 20px;
+    text-align: center;
+    background: var(--cinf-white);
+    border: 1px solid var(--cinf-line);
+    border-radius: var(--cinf-radius);
+    box-shadow: var(--cinf-shadow);
+    transition: transform var(--cinf-duration) var(--cinf-ease),
+      box-shadow var(--cinf-duration) var(--cinf-ease),
+      border-color var(--cinf-duration) var(--cinf-ease);
+  }
+
+  .cinf-service-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cinf-shadow-hover);
+    border-color: var(--cinf-tint-border);
+  }
+
+  .cinf-service-card__media {
+    flex-shrink: 0;
+    height: 200px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    background: #dbe4f3;
+  }
+
+  .cinf-service-card__media a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cinf-service-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform var(--cinf-duration-media) var(--cinf-ease);
+  }
+
+  .cinf-service-card:hover .cinf-service-card__media img {
+    transform: scale(1.03);
+  }
+
+  .cinf-service-card__title {
+    font-family: var(--cinf-heading);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cinf-navy);
+    margin-bottom: 8px;
+  }
+
+  .cinf-service-card__title a {
+    color: inherit;
+    transition: color var(--cinf-duration-fast) var(--cinf-ease);
+  }
+
+  .cinf-service-card__title a:hover {
+    color: var(--cinf-blue);
+  }
+
+  .cinf-service-card__desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--cinf-text);
+    padding-inline: 8px;
+  }
+
+  /* Pie de tarjeta: fila de íconos reales de herramientas */
+  .cinf-service-card__footer {
+    margin-top: auto;
+    padding-top: 16px;
+    flex-shrink: 0;
+  }
+
+  .cinf-tools {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 14px;
+    transition: transform var(--cinf-duration) var(--cinf-ease);
+  }
+
+  .cinf-tools__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cinf-tools__row > .ic-tile {
+    transition: box-shadow var(--cinf-duration) var(--cinf-ease);
+  }
+
+  .cinf-tools__row > .cinf-ai-tile {
+    color: var(--cinf-blue);
+  }
+
+  .cinf-tools__row > .cinf-ai-tile .ic-svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cinf-tools:hover {
+    transform: translateY(-2px);
+  }
+
+  .cinf-tools:hover .ic-tile {
+    box-shadow: inset 0 0 0 1px var(--line-strong), 0 4px 10px rgba(0, 43, 73, 0.08);
+  }
+
+  .cinf-tools:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  @media (max-width: 991px) {
+    .cinf-portal {
+      padding: 32px 0 48px;
+    }
+
+    .cinf-portal__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 679px) {
+    .cinf-portal {
+      padding: 28px 0 40px;
+    }
+
+    .cinf-portal__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cinf-service-card,
+    .cinf-service-card__media img,
+    .cinf-tools,
+    .cinf-tools__row > .ic-tile {
+      transition: none;
+    }
+
+    .cinf-service-card:hover,
+    .cinf-service-card:hover .cinf-service-card__media img,
+    .cinf-tools:hover,
+    .cinf-tools:active {
+      transform: none;
+    }
+  }
+}

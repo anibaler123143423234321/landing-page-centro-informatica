@@ -1,77 +1,82 @@
 # 🌐 Landing Page Centro de Informática USS
 
-Portal informativo del **Centro de Informática (CINF · PROTECH XP)** de la Universidad Señor de Sipán: acreditación en Computación, catálogo de cursos, tarifas, equipo y canales de atención.
+Portal informativo del **Centro de Informática (CINF · PROTECH XP)** de la Universidad Señor de Sipán: portada de accesos rápidos, acreditación en Computación, catálogo interactivo de cursos, tarifario oficial, plana directiva, preguntas frecuentes, convocatorias y canales de atención.
 
-> **Nota:** Esta carpeta es **100% HTML, CSS y JavaScript puro**. No usa React, Vite, Node.js ni `node_modules`, y no necesita compilación.
+> **Stack:** **HTML5 semántico, CSS modular por capas (`@layer`) y Vanilla JavaScript con ES Modules nativos**. Cero frameworks, cero `node_modules`, cero compilación.
 
 ---
 
-## 📁 Contenido y Estructura
+## 📁 Arquitectura del Proyecto
 
-```
+```text
 landing-page-centro-informatica/
-├── index.html              # Portada: acceso al Chatbot y al Portal GEX
-├── about-us.html           # Sobre el CINF: historia, misión, visión, pilares y alianzas
-├── service.html            # Catálogo de cursos con filtros por categoría
-├── service-details.html    # Ficha de la Ruta PROTECH XP (Word 365 + Excel 365)
-├── pricing-table.html      # Tarifas, modalidades de pago y canales autorizados
-├── team.html               # Jefatura, coordinación y especialistas
-├── testmonial.html         # Experiencias de estudiantes por carrera
-├── faq.html                # Preguntas frecuentes
-├── blog.html               # Noticias y convocatorias
-├── contact.html            # Sedes, horarios y canales de atención
+├── index.html                  # Portada: accesos a Asistente, GEX y Cursos y Horarios
+├── about-us.html               # Sobre el CINF: historia, misión, visión, pilares y alianzas
+├── service.html                # Catálogo de cursos con filtros y búsqueda en vivo
+├── service-details.html        # Ficha de la Ruta PROTECH XP (Word 365 + Excel 365)
+├── pricing-table.html          # Tarifas, modalidades de pago y canales autorizados
+├── team.html                   # Jefatura, coordinación y especialistas
+├── testmonial.html             # Experiencias de estudiantes por carrera
+├── faq.html                    # Preguntas frecuentes con anclas directas
+├── blog.html                   # Noticias y convocatorias
+├── contact.html                # Sedes, horarios y canales de atención
+├── vercel.json                 # Clean URLs, rewrites del ecosistema, caché y cabeceras de seguridad
+├── assets/
+│   ├── css/
+│   │   ├── base/               # tokens.css (@layer + tokens), fonts.css, reset.css
+│   │   ├── vendor/             # fontawesome.min.css (subset WOFF2 Solid + Brands)
+│   │   ├── layout/             # shell.css (header minimal/completo, drawer móvil, footer, WhatsApp FAB)
+│   │   ├── components/         # ui.css (primitivas .cinf-*) e icon-tiles.css
+│   │   └── pages/              # home.css, catalog.css, pricing.css, editorial.css
+│   ├── js/
+│   │   ├── app.entry.js        # Punto de entrada ES Module único
+│   │   ├── config/             # site.config.js (única fuente de verdad: menú, horarios, canales, redes)
+│   │   ├── utils/              # dom.js e icons.js (glifos SVG inline del shell)
+│   │   ├── components/         # site-header.js, site-footer.js, whatsapp-fab.js
+│   │   └── features/           # course-catalog.js, copy-code.js, hash-accordion.js
+│   ├── images/                 # Fotografías, logotipos oficiales, logos de herramientas y SVG propios
+│   └── media/fonts/            # 8 archivos .woff2 optimizados (Inter, Oswald, Playfair, FA5)
 ├── docs/
-│   └── prompts-imagenes-nano-banana.md   # Prompts para generar las fotografías
-└── assets/
-    ├── css/                # Estilos (ver tabla)
-    ├── js/                 # main.js (header) y pages-cinf.js (páginas interiores)
-    ├── images/             # Fotografías, logotipos y SVG propios (images/cinf/)
-    └── media/              # Tipografías e íconos que cargan las hojas de estilo
+│   ├── arquitectura-frontend.md          # Manual técnico de arquitectura y contrato de proxy
+│   └── prompts-imagenes-nano-banana.md   # Prompts para generación/renovación de fotografías
+└── scripts/
+    └── verify-architecture.mjs           # Auditoría automatizada (Node 22+, cero dependencias)
 ```
 
-El HTML no lleva estilos ni scripts en línea: los estilos están en `assets/css/` y el comportamiento en `assets/js/`.
-
-### Hojas de estilo
-
-| Archivo | Contenido |
-|---|---|
-| `bootstrap.min.css` | Framework Bootstrap 5 |
-| `theme-base.min.css` | Estilos base, reset y layout del tema |
-| `fontawesome.all.min.css` | Íconos Font Awesome |
-| `animate.min.css` | Animate.css e íconos del tema |
-| `swiper.min.css` | Carrusel Swiper |
-| `swiper-icons.css` | Íconos de Swiper y **tipografías del sitio** (no eliminar) |
-| `jquery-ui.min.css` | Componentes jQuery UI |
-| `modal-video.min.css` | Animaciones de modales de video |
-| `header-cinf.css` | Header, desplegables y menú móvil (las 10 páginas) |
-| `custom-cinf.css` | Portada (`index.html`) |
-| `pages-cinf.css` | Componentes `cinf-*` de las 9 páginas interiores |
-
-Las ocho primeras son de la plantilla base y no se editan. Si cambias una hoja `*-cinf.css`, sube el número de `?v=` en las páginas que la cargan para que el navegador no use la versión en caché.
-
-### Header y pie de página
-
-Son idénticos en las 10 páginas. Para cambiarlos, edita `index.html` y replica el bloque en las demás.
+Consulta [docs/arquitectura-frontend.md](docs/arquitectura-frontend.md) para el detalle de las capas `@layer`, el contrato de reverse proxy con `informatica-uss.vercel.app` y la guía para agregar nuevas páginas.
 
 ---
 
-## 🚀 Cómo Ver la Landing Page
+## 🛠️ Mantenimiento Rápido
 
-Usa un servidor web local. Abrir los archivos con doble clic también funciona, salvo los enlaces `/chatbot`, `/tickets` y `/gex`, que solo resuelve Vercel en producción.
+- **Cambiar teléfono, horario, redes o enlaces del menú:** edita únicamente [`assets/js/config/site.config.js`](assets/js/config/site.config.js); las 10 páginas se actualizan automáticamente.
+- **Modificar estilos:** edita la hoja correspondiente dentro de `assets/css/` (sin usar `!important`) y sube el parámetro `?v=` en las páginas que la cargan para invalidar caché.
+- **Auditar integridad antes de hacer commit:**
+  ```bash
+  node scripts/verify-architecture.mjs
+  ```
+
+---
+
+## 🚀 Vista Previa Local
+
+Al usar **ES Modules nativos (`<script type="module">`)**, sirve la carpeta mediante HTTP local (no abrir por `file://`):
 
 - Con Python:
   ```bash
   cd /Users/dagnerchumanlluen/Documents/USS/landing-page-centro-informatica
   python3 -m http.server 8080
   ```
-  Y abre `http://localhost:8080` en tu navegador.
-- Con la extensión Live Server de VSCode / Antigravity IDE: clic derecho sobre `index.html` > "Open with Live Server".
+  Luego abre `http://localhost:8080`.
+- Con VS Code / Antigravity IDE: extensión **Live Server** sobre `index.html`.
+
+*(Los enlaces `/chatbot`, `/tickets`, `/gex` y `/consulta-cursos` son resueltos por las reglas de rewrite en Vercel).*
 
 ---
 
 ## 📚 Fuentes del Contenido
 
-Los textos, precios y cursos salen del ecosistema CINF. Si cambian allí, hay que actualizarlos aquí:
+Los textos, precios y cursos provienen del ecosistema CINF:
 
 | Dato | Fuente |
 |---|---|
@@ -79,4 +84,4 @@ Los textos, precios y cursos salen del ecosistema CINF. Si cambian allí, hay qu
 | Tarifas, modalidades de pago y Gente con Experiencia | Láminas de `ecosistema-cinf/acreditaciones-uss/` |
 | Validación de competencias y convalidación | `uss-gex/src/data/planesComputacion.ts` |
 | Indicadores (matriculados, cursos, docentes, certificaciones) | `ecosistema-cinf/src/data/academicData.json` |
-| Enlaces de servicios | `ENLACES_ECOSISTEMA_CINF.md` |
+| Enlaces y enrutamiento Multi-Zone | `ENLACES_ECOSISTEMA_CINF.md` |

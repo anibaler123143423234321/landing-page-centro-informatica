@@ -1,298 +1,186 @@
 <!DOCTYPE html>
-<html lang="es" class="__variable_b69355 __variable_de1b56 __variable_15c790 __variable_e04c4e __variable_704789">
+<html lang="es">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Centro de Informática USS | Portal Oficial de Acreditación &amp; Cursos</title>
     <meta name="description"
-        content="Centro de Informática (CINF - PROTECH XP) de la Universidad Señor de Sipán (USS). Portal oficial de acreditación en computación, certificación internacional MOS, cursos y talleres." />
-    <meta name="next-size-adjust" />
+        content="Centro de Informática (CINF · PROTECH XP) de la Universidad Señor de Sipán (USS). Portal oficial de acreditación en computación, certificación internacional MOS, cursos y talleres." />
+    <meta name="theme-color" content="#073299" />
+    <link rel="canonical" href="https://informatica-uss.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Centro de Informática USS" />
+    <meta property="og:title" content="Centro de Informática USS | Portal Oficial de Acreditación &amp; Cursos" />
+    <meta property="og:description"
+        content="Accede al Asistente de Consultas, al programa Gente con Experiencia (GEX) y a la consulta de cursos y horarios del Centro de Informática USS." />
+    <meta property="og:url" content="https://informatica-uss.vercel.app/" />
+    <meta property="og:image" content="https://informatica-uss.vercel.app/assets/images/sipan-campuss.jpg" />
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3" />
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico?v=3" />
-    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico?v=3" />
     <link rel="apple-touch-icon" href="assets/images/favicon.png?v=3" />
-    
-    <!-- Preload de Recursos Críticos -->
-    <link rel="preload" as="image" href="assets/images/logo-cinf-uss.png" />
-    <link rel="preload" as="image" href="assets/images/shape/shape-1.png" />
-    <link rel="preload" as="image" href="assets/images/shape/banner-shape.svg" />
+
+    <!-- Preload de recursos críticos sobre el pliegue -->
+    <link rel="preload" as="image" href="assets/images/logo-uss.png" />
     <link rel="preload" as="image" href="assets/images/resource/feature-asistente.jpg" />
-    <link rel="preload" as="image" href="assets/images/resource/feature-cursos.jpg" />
     <link rel="preload" as="image" href="assets/images/resource/feature-image-3.jpg" />
-    <link rel="preload" as="image" href="assets/images/shape/shape-microsoft.svg" />
-    <link rel="preload" as="image" href="assets/images/shape/shape-gemini.svg" />
-    <link rel="preload" as="image" href="assets/images/shape/footer-shape-portada.svg" />
+    <link rel="preload" as="image" href="assets/images/resource/feature-cursos.jpg" />
 
-    <!-- Hojas de Estilo Base de la Plantilla -->
-    <link rel="stylesheet" href="assets/css/modal-video.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/fontawesome.all.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/animate.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/swiper.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/jquery-ui.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/theme-base.min.css" data-precedence="next" />
-    <link rel="stylesheet" href="assets/css/swiper-icons.css" data-precedence="next" />
-
-    <!-- Hojas de Estilo Modulares CINF USS -->
-    <link rel="stylesheet" href="assets/css/header-cinf.css?v=10" />
-    <link rel="stylesheet" href="assets/css/custom-cinf.css?v=18" />
-    <link rel="stylesheet" href="assets/css/cinf-unified-layout.css?v=1" />
-    <link rel="stylesheet" href="assets/css/icon.css?v=2" />
+    <!-- Arquitectura CSS por capas (@layer) -->
+    <link rel="stylesheet" href="assets/css/base/tokens.css?v=2" />
+    <link rel="stylesheet" href="assets/css/base/fonts.css?v=2" />
+    <link rel="stylesheet" href="assets/css/base/reset.css?v=2" />
+    <link rel="stylesheet" href="assets/css/layout/shell.css?v=2" />
+    <link rel="stylesheet" href="assets/css/components/icon-tiles.css?v=2" />
+    <link rel="stylesheet" href="assets/css/pages/home.css?v=2" />
 </head>
 
-<body>
-    <div class="boxed_wrapper" id="top">
+<body data-wa-fab="true">
+    <a class="cinf-skip" href="#contenido">Saltar al contenido</a>
 
-        <!-- Header institucional desacoplado (76px, logo oficial USS) -->
-        <header id="cinf-header"></header>
-        <script src="assets/js/cinf-header.js"></script>
+    <!-- Header institucional minimalista (76px, logo oficial USS) -->
+    <header id="cinf-header" class="cinf-header cinf-header--minimal" data-cinf-header="minimal"></header>
 
-        <!-- ==========================================
-             SECCIÓN: SERVICIOS DESTACADOS (1 SOLA PANTALLA)
-             ========================================== -->
-        <section class="section-padding cinf-services-section">
-            <div class="auto-container">
-                <div class="section_heading text-center cinf-compact-heading">
-                    <span class="section_heading_title_small">Servicios Destacados CINF</span>
-                    <h2 class="section_heading_title_big">Plataforma de Atención &amp; Acreditación Estudiantil</h2>
-                </div>
-                <div class="row feature-cards-row justify-content-center">
-                    <!-- Tarjeta 1: Asistente de Consultas CINF (chatbot) -->
-                    <div class="col-lg-4 col-md-6 d-flex">
-                        <div class="feature-1-block text-center w-100">
-                            <div class="feature-1-image hvr-img-zoom-1">
-                                <a href="/chatbot" target="_blank" rel="noopener noreferrer"
-                                    title="Abrir el Asistente de Consultas CINF">
-                                    <img src="assets/images/resource/feature-asistente.jpg"
-                                        alt="Estudiante escribiendo una consulta en su celular en el campus" />
-                                </a>
-                            </div>
-                            <h4 class="feature-1-title">
-                                <a href="/chatbot" target="_blank" rel="noopener noreferrer"
-                                    class="feature-card-title-link">Asistente de Consultas</a>
-                            </h4>
-                            <p class="feature-1-text">Resuelve tus dudas sobre acreditación en computación, cursos por
-                                carrera, costos, registro y constancias, a cualquier hora.</p>
-                            <!-- Asistente con IA (glifo Lucide "sparkles") y derivación a WhatsApp dentro del chat -->
-                            <div class="feature-1-link">
-                                <a class="cinf-tools" href="/chatbot" target="_blank" rel="noopener noreferrer"
-                                    aria-label="Abrir el Asistente de Consultas CINF: responde con IA y deriva a WhatsApp">
-                                    <span class="cinf-tools-row">
-                                        <span class="ic-tile ic-tile--48 cinf-ai-tile"><svg class="ic ic-svg" role="img" aria-label="IA" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></svg></span>
-                                        <span class="ic-tile ic-tile--48"><img class="ic" src="assets/images/logos/whatsapp.svg" alt="WhatsApp" width="40" height="40" /></span>
-                                    </span>
-                                </a>
-                            </div>
+    <!-- Servicios Destacados del Portal -->
+    <main id="contenido">
+        <section class="cinf-portal" aria-labelledby="portal-titulo">
+            <div class="cinf-container">
+                <header class="cinf-portal__head">
+                    <p class="cinf-portal__eyebrow">Servicios Destacados CINF</p>
+                    <h1 id="portal-titulo" class="cinf-portal__title">
+                        Plataforma de Atención &amp; Acreditación Estudiantil
+                    </h1>
+                </header>
+
+                <div class="cinf-portal__grid">
+                    <!-- Tarjeta 1: Asistente de Consultas CINF -->
+                    <article class="cinf-service-card">
+                        <div class="cinf-service-card__media">
+                            <a href="/chatbot" target="_blank" rel="noopener noreferrer"
+                                title="Abrir el Asistente de Consultas CINF">
+                                <img src="assets/images/resource/feature-asistente.jpg"
+                                    alt="Estudiante escribiendo una consulta en su celular en el campus"
+                                    width="800" height="533" fetchpriority="high" />
+                            </a>
                         </div>
-                    </div>
-
-                    <!-- Tarjeta 2: Experiencia Laboral / Gente con Experiencia (GEX) -->
-                    <div class="col-lg-4 col-md-6 d-flex">
-                        <div class="feature-1-block text-center w-100">
-                            <div class="feature-1-image hvr-img-zoom-1">
-                                <a href="/gex" title="Ingresar a Experiencia Laboral (GEX)">
-                                    <img src="assets/images/resource/feature-image-3.jpg"
-                                        alt="Experiencia Laboral GEX" />
-                                </a>
-                            </div>
-                            <h4 class="feature-1-title">
-                                <a href="/gex" class="feature-card-title-link">Gente con Experiencia (GEX)</a>
-                            </h4>
-                            <p class="feature-1-text">Programa flexible para estudiantes adultos que trabajan (EPE),
-                                convalidaciones y cursos CISCO con tarifas preferenciales.</p>
-                            <!-- Herramientas reales: curso Cisco NetAcad y clases por Zoom -->
-                            <div class="feature-1-link">
-                                <a class="cinf-tools" href="/gex"
-                                    aria-label="Ingresar a Gente con Experiencia (GEX): curso Cisco NetAcad y clases por Zoom">
-                                    <span class="cinf-tools-row">
-                                        <span class="ic-tile ic-tile--48"><img class="ic ic-land" src="assets/images/logos/cisco.svg" alt="Cisco" width="40" height="34" /></span>
-                                        <span class="ic-tile ic-tile--48"><img class="ic" src="assets/images/logos/zoom.svg" alt="Zoom" width="40" height="40" /></span>
+                        <h2 class="cinf-service-card__title">
+                            <a href="/chatbot" target="_blank" rel="noopener noreferrer">Asistente de Consultas</a>
+                        </h2>
+                        <p class="cinf-service-card__desc">
+                            Resuelve tus dudas sobre acreditación en computación, cursos por carrera, costos, registro y
+                            constancias, a cualquier hora.
+                        </p>
+                        <div class="cinf-service-card__footer">
+                            <a class="cinf-tools" href="/chatbot" target="_blank" rel="noopener noreferrer"
+                                aria-label="Abrir el Asistente de Consultas CINF: responde con IA y deriva a WhatsApp">
+                                <span class="cinf-tools__row">
+                                    <span class="ic-tile ic-tile--48 cinf-ai-tile">
+                                        <svg class="ic ic-svg" role="img" aria-label="IA"
+                                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4" />
+                                            <circle cx="4" cy="20" r="2" />
+                                        </svg>
                                     </span>
-                                </a>
-                            </div>
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic" src="assets/images/logos/whatsapp.svg" alt="WhatsApp"
+                                            width="40" height="40" loading="lazy" />
+                                    </span>
+                                </span>
+                            </a>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Tarjeta 2: Gente con Experiencia (GEX) -->
+                    <article class="cinf-service-card">
+                        <div class="cinf-service-card__media">
+                            <a href="/gex" title="Ingresar a Experiencia Laboral (GEX)">
+                                <img src="assets/images/resource/feature-image-3.jpg"
+                                    alt="Estudiante egresado mostrando su certificado en el campus universitario"
+                                    width="800" height="533" loading="lazy" />
+                            </a>
+                        </div>
+                        <h2 class="cinf-service-card__title">
+                            <a href="/gex">Gente con Experiencia (GEX)</a>
+                        </h2>
+                        <p class="cinf-service-card__desc">
+                            Programa flexible para estudiantes adultos que trabajan (EPE), convalidaciones y cursos
+                            CISCO con tarifas preferenciales.
+                        </p>
+                        <div class="cinf-service-card__footer">
+                            <a class="cinf-tools" href="/gex"
+                                aria-label="Ingresar a Gente con Experiencia (GEX): curso Cisco NetAcad y clases por Zoom">
+                                <span class="cinf-tools__row">
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic ic-land" src="assets/images/logos/cisco.svg" alt="Cisco"
+                                            width="40" height="34" loading="lazy" />
+                                    </span>
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic" src="assets/images/logos/zoom.svg" alt="Zoom"
+                                            width="40" height="40" loading="lazy" />
+                                    </span>
+                                </span>
+                            </a>
+                        </div>
+                    </article>
 
                     <!-- Tarjeta 3: Consulta de Cursos y Horarios -->
-                    <div class="col-lg-4 col-md-6 d-flex">
-                        <div class="feature-1-block text-center w-100">
-                            <div class="feature-1-image hvr-img-zoom-1">
-                                <a href="/consulta-cursos" title="Consultar cursos y horarios disponibles">
-                                    <img src="assets/images/resource/feature-cursos.jpg"
-                                        alt="Estudiante revisando su horario de clases en el laboratorio de cómputo" />
-                                </a>
-                            </div>
-                            <h4 class="feature-1-title">
-                                <a href="/consulta-cursos" class="feature-card-title-link">Cursos y Horarios</a>
-                            </h4>
-                            <p class="feature-1-text">Elige tu carrera y tu modelo de acreditación para ver los cursos,
-                                secciones y horarios disponibles en cada ciclo de apertura.</p>
-                            <!-- Herramientas reales: cursos de las rutas (Excel, Word, AutoCAD, Power BI) -->
-                            <div class="feature-1-link">
-                                <a class="cinf-tools" href="/consulta-cursos"
-                                    aria-label="Consultar cursos y horarios: Excel, Word, AutoCAD, Power BI y más">
-                                    <span class="cinf-tools-row">
-                                        <span class="ic-tile ic-tile--48"><img class="ic" src="assets/images/logos/xlsx.svg" alt="Excel" width="40" height="40" /></span>
-                                        <span class="ic-tile ic-tile--48"><img class="ic" src="assets/images/logos/docx.svg" alt="Word" width="40" height="40" /></span>
-                                        <span class="ic-tile ic-tile--48"><img class="ic" src="assets/images/logos/autocad.svg" alt="AutoCAD" width="40" height="37" /></span>
-                                        <span class="ic-tile ic-tile--48"><img class="ic ic-tall" src="assets/images/logos/power-bi.svg" alt="Power BI" width="30" height="40" /></span>
-                                    </span>
-                                </a>
-                            </div>
+                    <article class="cinf-service-card">
+                        <div class="cinf-service-card__media">
+                            <a href="/consulta-cursos" title="Consultar cursos y horarios disponibles">
+                                <img src="assets/images/resource/feature-cursos.jpg"
+                                    alt="Estudiante revisando su horario de clases en el laboratorio de cómputo"
+                                    width="800" height="533" loading="lazy" />
+                            </a>
                         </div>
-                    </div>
+                        <h2 class="cinf-service-card__title">
+                            <a href="/consulta-cursos">Cursos y Horarios</a>
+                        </h2>
+                        <p class="cinf-service-card__desc">
+                            Elige tu carrera y tu modelo de acreditación para ver los cursos, secciones y horarios
+                            disponibles en cada ciclo de apertura.
+                        </p>
+                        <div class="cinf-service-card__footer">
+                            <a class="cinf-tools" href="/consulta-cursos"
+                                aria-label="Consultar cursos y horarios: Excel, Word, AutoCAD, Power BI y más">
+                                <span class="cinf-tools__row">
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic" src="assets/images/logos/xlsx.svg" alt="Excel"
+                                            width="40" height="40" loading="lazy" />
+                                    </span>
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic" src="assets/images/logos/docx.svg" alt="Word"
+                                            width="40" height="40" loading="lazy" />
+                                    </span>
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic" src="assets/images/logos/autocad.svg" alt="AutoCAD"
+                                            width="40" height="37" loading="lazy" />
+                                    </span>
+                                    <span class="ic-tile ic-tile--48">
+                                        <img class="ic ic-tall" src="assets/images/logos/power-bi.svg" alt="Power BI"
+                                            width="30" height="40" loading="lazy" />
+                                    </span>
+                                </span>
+                            </a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
+    </main>
 
-        <!-- ==========================================
-             FOOTER INSTITUCIONAL
-             ========================================== -->
-        <footer class="main-footer">
-            <div class="footer-1-shape">
-                <!-- Onda en el gris de la sección (#f8fafc): sin franja blanca entre la sección y el pie -->
-                <img src="assets/images/shape/footer-shape-portada.svg" alt="" />
-            </div>
-            <div class="footer-1-middle">
-                <div class="auto-container">
-                    <div class="p_relative">
-                        <div class="logo mb_70">
-                            <img src="assets/images/logo-cinf-uss.png" class="footer-logo-img"
-                                alt="Centro de Informática USS" />
-                        </div>
-                        <div class="footer-1-shape-1 d-none d-lg-block">
-                            <img src="assets/images/shape/shape-5.png" alt="" />
-                        </div>
-                        <div class="footer-1-shape-2 d-none d-lg-block">
-                            <img src="assets/images/cinf/footer-nodos.svg" alt="" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-4 col-md-6">
-                            <div class="contact-widget-1 mb_30">
-                                <div class="mb_30">
-                                    <h4 class="fw_sbold c_light">Centro de Informática USS</h4>
-                                </div>
-                                <p class="mb_30">Unidad académica de la Universidad Señor de Sipán responsable de la
-                                    acreditación en computación, capacitación tecnológica y certificación internacional
-                                    para todas las carreras profesionales.</p>
-                                <ul class="footer-social-icon d-flex align-items-center">
-                                    <li>
-                                        <a class="hvr-zoom-1-primary hvr-zoom-1"
-                                            href="https://web.facebook.com/profile.php?id=61562051030745"
-                                            target="_blank" rel="noopener noreferrer"
-                                            title="Facebook Centro de Informática USS">
-                                            <i class="fab fa-facebook-f"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="hvr-zoom-1-primary hvr-zoom-1"
-                                            href="https://www.linkedin.com/company/centro-de-informatica-uss/posts/"
-                                            target="_blank" rel="noopener noreferrer"
-                                            title="LinkedIn Centro de Informática USS">
-                                            <i class="fab fa-linkedin-in"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="hvr-zoom-1-primary hvr-zoom-1"
-                                            href="https://www.instagram.com/uss_oficial" target="_blank"
-                                            rel="noopener noreferrer" title="Instagram USS Oficial">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="hvr-zoom-1-primary hvr-zoom-1"
-                                            href="https://www.youtube.com/@UniversidadSenordeSipanOficial"
-                                            target="_blank" rel="noopener noreferrer" title="YouTube USS Oficial">
-                                            <i class="fab fa-youtube"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="hvr-zoom-1-primary hvr-zoom-1" href="https://wa.me/51986724506"
-                                            target="_blank" rel="noopener noreferrer" title="WhatsApp CINF USS">
-                                            <i class="fab fa-whatsapp"></i>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-md-6">
-                            <div class="link-widget-1 mb_30">
-                                <div class="mb_30">
-                                    <h4 class="fw_sbold c_light">Navegación</h4>
-                                </div>
-                                <ul class="link-widget-1-list">
-                                    <li><a href="/">Inicio</a></li>
-                                    <li><a href="about-us.html">Nosotros</a></li>
-                                    <li><a href="pricing-table.html">Acreditación</a></li>
-                                    <li><a href="service.html">Cursos</a></li>
-                                    <li><a href="team.html">Plana Docente</a></li>
-                                    <li><a href="contact.html">Contacto</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-md-6">
-                            <div class="link-widget-1 mb_30">
-                                <div class="mb_30">
-                                    <h4 class="fw_sbold c_light">Canales Estudiantiles</h4>
-                                </div>
-                                <ul class="link-widget-1-list">
-                                    <li><a href="/chatbot" target="_blank" rel="noopener noreferrer">Asistente de Consultas</a></li>
-                                    <li><a href="/tickets" target="_blank" rel="noopener noreferrer">Mesa de Tickets</a>
-                                    </li>
-                                    <li><a href="https://wa.me/51986724506" target="_blank"
-                                            rel="noopener noreferrer">WhatsApp Directo</a></li>
-                                    <li><a href="mailto:centro.informatica@uss.edu.pe">centro.informatica@uss.edu.pe</a>
-                                    </li>
-                                    <li><a href="mailto:mesadepartes@uss.edu.pe">Mesa de Partes USS</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-md-6">
-                            <div class="contact-widget-1 mb_30">
-                                <div class="mb_30">
-                                    <h4 class="fw_sbold c_light">Sedes &amp; Contacto</h4>
-                                </div>
-                                <p class="mb_10"><strong>Sede Chiclayo:</strong> Calle Elías Aguirre 933, Chiclayo</p>
-                                <p class="mb_10"><strong>Campus Universitario:</strong> Km 5 Carretera a Pimentel</p>
-                                <p class="mb_10"><strong>WhatsApp:</strong> +51 986 724 506</p>
-                                <p class="mb_10"><strong>Central Telefónica:</strong> (074) 481610</p>
-                                <p class="mb_0"><strong>Horario:</strong> Lun - Vie 8am - 6pm | Sáb 9am - 12pm</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="auto-container">
-                    <div class="footer-bottom-row d-flex align-items-center justify-content-between">
-                        <p class="footer-bottom-text">© 2026 Centro de Informática (CINF · PROTECH XP) — Universidad
-                            Señor de Sipán. Todos los derechos reservados.<br /><span class="footer-tm">Los nombres y logotipos de
-                            productos son marcas de sus respectivos dueños.</span></p>
-                        <div class="footer-bottom-link">
-                            <a href="/">Términos &amp; Condiciones</a> | <a href="contact.html">Soporte TI</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </footer>
+    <!-- Footer institucional modular -->
+    <footer id="cinf-footer" class="cinf-footer cinf-footer--wave-soft" data-cinf-footer data-wave="soft"
+        data-trademark="true"></footer>
 
-        <!-- WhatsApp flotante: solo el ícono en un círculo, abajo a la derecha -->
-        <a class="wa-flotante" href="https://wa.me/51986724506" target="_blank" rel="noopener noreferrer"
-            aria-label="Escribir al WhatsApp del Centro de Informática USS" title="WhatsApp CINF">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
-                <path
-                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
-            </svg>
-        </a>
-
-    </div>
-
-    <!-- Scripts del Portal -->
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/app.entry.js?v=2"></script>
 </body>
 
 </html>

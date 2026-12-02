@@ -1,0 +1,9 @@
+# Archivos de desarrollo, auditoría y documentación interna excluidos del deploy en Vercel
+.agents/
+.taste-skill/
+docs/
+scripts/
+README.md
+SKILL.md
+*.log
+.DS_Store

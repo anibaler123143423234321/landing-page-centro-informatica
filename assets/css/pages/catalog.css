@@ -1,0 +1,262 @@
+/* ==========================================================================
+   CINF USS — Catálogo de Cursos y Ruta PROTECH XP
+   Archivo: assets/css/pages/catalog.css
+   Usado por: service.html y service-details.html
+   ========================================================================== */
+
+@layer pages {
+  /* Barra de filtros y buscador */
+  .cinf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .cinf-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cinf-filter {
+    padding: 9px 16px;
+    min-height: 44px;
+    border-radius: var(--cinf-radius-pill);
+    border: 1.5px solid var(--cinf-line);
+    background: var(--cinf-white);
+    color: var(--cinf-ink);
+    font-family: var(--cinf-body);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background-color var(--cinf-duration-fast) var(--cinf-ease),
+      color var(--cinf-duration-fast) var(--cinf-ease),
+      border-color var(--cinf-duration-fast) var(--cinf-ease);
+  }
+
+  .cinf-filter:hover {
+    border-color: var(--cinf-blue);
+    color: var(--cinf-blue);
+  }
+
+  .cinf-filter[aria-pressed="true"] {
+    background: var(--cinf-blue);
+    border-color: var(--cinf-blue);
+    color: var(--cinf-white);
+  }
+
+  .cinf-search {
+    position: relative;
+    flex: 1 1 240px;
+    max-width: 340px;
+  }
+
+  .cinf-search input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px 0 40px;
+    border: 1.5px solid var(--cinf-line);
+    border-radius: 10px;
+    background: var(--cinf-white);
+    color: var(--cinf-ink);
+    font-family: var(--cinf-body);
+    font-size: 15px;
+  }
+
+  .cinf-search input:focus {
+    border-color: var(--cinf-blue);
+  }
+
+  .cinf-search i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cinf-muted);
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .cinf-count {
+    font-size: 14px;
+    color: var(--cinf-muted);
+    margin-bottom: 18px;
+  }
+
+  /* Tarjeta de curso */
+  .cinf-course {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 22px;
+  }
+
+  .cinf-course[hidden] {
+    display: none;
+  }
+
+  .cinf-course__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .cinf-course__icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .cinf-course__cat {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinf-orange-text);
+    margin-bottom: 4px;
+  }
+
+  .cinf-course .cinf-h3 {
+    font-size: 20px;
+  }
+
+  .cinf-course__desc {
+    font-size: 14.5px;
+    margin-bottom: 14px;
+  }
+
+  .cinf-course__meta {
+    font-size: 13px;
+    color: var(--cinf-muted);
+    margin-bottom: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--cinf-line);
+  }
+
+  .cinf-course__meta b {
+    color: var(--cinf-ink);
+    font-weight: 700;
+  }
+
+  .cinf-course__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .cinf-empty {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1.5px dashed var(--cinf-line);
+    border-radius: var(--cinf-radius);
+    background: var(--cinf-white);
+  }
+
+  .cinf-courselist {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .cinf-courselist li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--cinf-ink);
+    font-size: 15px;
+  }
+
+  /* Línea de tiempo por ciclos (service-details.html) */
+  .cinf-route {
+    display: grid;
+    grid-template-columns: 3fr 2fr 3fr;
+    gap: 14px;
+  }
+
+  .cinf-route__stage {
+    border-radius: var(--cinf-radius);
+    border: 1px solid var(--cinf-line);
+    background: var(--cinf-white);
+    overflow: hidden;
+  }
+
+  .cinf-route__stage h3 {
+    padding: 12px 18px;
+    font-family: var(--cinf-heading);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cinf-white);
+    background: #b91c3c;
+  }
+
+  .cinf-route__stage--now h3 {
+    background: var(--cinf-blue);
+  }
+
+  .cinf-route__stage--next h3 {
+    background: var(--cinf-green);
+  }
+
+  .cinf-route__stage--now {
+    border-color: var(--cinf-blue);
+    box-shadow: 0 12px 30px rgba(7, 50, 153, 0.16);
+  }
+
+  .cinf-route__cycles {
+    display: flex;
+    gap: 8px;
+    padding: 16px 18px 6px;
+  }
+
+  .cinf-route__cycles span {
+    flex: 1;
+    padding: 8px 4px;
+    border-radius: 10px;
+    background: var(--cinf-soft);
+    border: 1px solid var(--cinf-line);
+    text-align: center;
+    font-family: var(--cinf-heading);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cinf-ink);
+    line-height: 1.1;
+  }
+
+  .cinf-route__cycles span small {
+    display: block;
+    font-family: var(--cinf-body);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cinf-muted);
+  }
+
+  .cinf-route__stage p {
+    padding: 8px 18px 18px;
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 1100px) {
+    .cinf-route {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .cinf-course__actions {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cinf-search {
+      max-width: none;
+    }
+  }
+}

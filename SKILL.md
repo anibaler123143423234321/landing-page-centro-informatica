@@ -12,80 +12,75 @@ description: >-
 
 ## 🎯 1. Objetivo y Propósito del Proyecto
 
-Construir y perfeccionar el portal web estático y vitrina informativa oficial para estudiantes y postulantes de la **Universidad Señor de Sipán (USS)**, diseñado para:
+Portal web estático y vitrina informativa oficial para estudiantes y postulantes de la **Universidad Señor de Sipán (USS)**, diseñado para:
 1. **Acreditación Curricular en Computación**: Informar y orientar sobre las vías de acreditación obligatorias para egreso y bachillerato:
    - **Ruta PROTECH XP**: Ofimática Word 365, Excel 365 y certificación internacional Microsoft MOS.
    - **Plan Tradicional**: Computación II y III.
 2. **Programa Especial "Gente con Experiencia" (GEX)**: Modalidad para adultos que trabajan (EPE/Subéxito), con módulos CISCO NetAcad (S/ 550 total en 3 etapas, exclusivo Chiclayo).
 3. **Catálogo de Cursos & Especializaciones**: Ofimática Word 365, Excel 365 Avanzado, Power BI para Análisis de Datos, AutoCAD 2D/3D y Certificación MOS (Certiport).
 4. **Acceso Rápido al Ecosistema Digital CINF**:
-   - Asistente Virtual: [Chatbot CINF 24/7](https://informatica-uss.vercel.app/)
-   - Mesa de Ayuda: [Mesa de Tickets CINF](https://informatica-uss.vercel.app/tickets)
+   - Asistente de Consultas: `/chatbot` ([informatica-uss.vercel.app/chatbot](https://informatica-uss.vercel.app/chatbot))
+   - Programa GEX: `/gex` ([informatica-uss.vercel.app/gex](https://informatica-uss.vercel.app/gex))
+   - Cursos y Horarios: `/consulta-cursos` ([informatica-uss.vercel.app/consulta-cursos](https://informatica-uss.vercel.app/consulta-cursos))
+   - Mesa de Tickets: `/tickets` ([informatica-uss.vercel.app/tickets](https://informatica-uss.vercel.app/tickets))
    - Trámites y Contacto: WhatsApp `+51 986 724 506`, Campus Principal Pimentel y Sede Elías Aguirre 933.
 
 ---
 
 ## 🏛️ 2. Arquitectura Técnica y Restricciones de Desarrollo
 
-* **Stack Obligatorio**: **HTML5 estático semántico, CSS modular y Vanilla JavaScript puro**.
+* **Stack Obligatorio**: **HTML5 estático semántico, CSS modular por capas (`@layer`) y Vanilla JavaScript con ES Modules nativos**.
 * **Prohibición Estricta de Frameworks**: No utilizar React, Next.js, Vite ni dependencias con hidratación de cliente en este directorio.
-* **Separación de capas**: el HTML no lleva bloques `<style>`, atributos `style=""` ni `<script>` en línea. Los estilos van en `assets/css/` y el comportamiento en `assets/js/`.
-* **Estructura de Archivos**:
-  - `index.html`: Portada principal (portal de 3 tarjetas: Asistente de Consultas, GEX y Cursos y Horarios).
-  - `about-us.html`: Quiénes somos, historia, misión, visión, pilares y alianzas.
-  - `service.html` & `service-details.html`: Catálogo de cursos con filtros y ficha de la Ruta PROTECH XP.
-  - `pricing-table.html`: Tarifario oficial, modalidades de pago y canales autorizados.
-  - `team.html`: Jefatura, coordinación y especialistas.
-  - `testmonial.html`: Experiencias de estudiantes por carrera.
-  - `faq.html`: Preguntas frecuentes de acreditación y trámites.
-  - `blog.html`: Noticias y convocatorias.
-  - `contact.html`: Sedes, horarios y canales de atención.
-* **Hojas de Estilos**:
-  - Base de la plantilla (no editar): `bootstrap.min.css`, `theme-base.min.css`, `fontawesome.all.min.css`, `animate.min.css`, `swiper.min.css`, `jquery-ui.min.css`, `modal-video.min.css` y `swiper-icons.css`. Esta última contiene además las tipografías del sitio (Inter, Oswald, Poppins y Playfair Display): no eliminarla.
-  - [`assets/css/header-cinf.css`](assets/css/header-cinf.css): header compacto, desplegables y menú móvil. Lo cargan las 10 páginas.
-  - [`assets/css/custom-cinf.css`](assets/css/custom-cinf.css): portada (`index.html`).
-  - [`assets/css/pages-cinf.css`](assets/css/pages-cinf.css): componentes `cinf-*` de las 9 páginas interiores, con tokens USS (`#073299` azul, `#00b4d8` cian, `#ff5e14` naranja).
-* **JavaScript Ligero**:
-  - [`assets/js/main.js`](assets/js/main.js): header fijo, menú móvil, buscador y elemento activo del menú.
-  - [`assets/js/pages-cinf.js`](assets/js/pages-cinf.js): filtros y búsqueda del catálogo, copiado del código de pago y apertura de preguntas enlazadas.
-* **Header y pie de página**: son idénticos en las 10 páginas. Si cambian, se editan en `index.html` y se replican en las demás.
-* **Versión de caché**: al modificar una hoja `*-cinf.css`, sube su `?v=` en las páginas que la cargan.
+* **Separación de capas**: el HTML no lleva bloques `<style>`, atributos `style=""` ni `<script>` en línea. Cero `!important` en CSS propio.
+* **Contrato Multi-Zone (`informatica-uss.vercel.app`)**:
+  - Las 10 páginas HTML permanecen en la raíz (`index.html`, `about-us.html`, `service.html`, `service-details.html`, `pricing-table.html`, `team.html`, `testmonial.html`, `faq.html`, `blog.html`, `contact.html`).
+  - Todo asset servido en runtime debe residir dentro de `assets/{css,images,js,media}/`.
+  - No crear archivos en la raíz de `assets/css/` o `assets/js/` con nombres interceptados por `uss-consulta-curso` (`estilos.css`, `bootstrap.min.css`, `app.js`, `config.js`, `datos.js`, `index.js`, `horarios.js`, `hero-intro.js`, `nav-header.js`, `nav-footer.js`, `textos.js`).
+* **Capas CSS (`assets/css/`)**:
+  - `base/tokens.css`: orden de `@layer` y Design Tokens (`:root`).
+  - `base/fonts.css`: `@font-face` locales (`Inter`, `Oswald`, `Playfair Display` en `.woff2`).
+  - `base/reset.css`: reset accesible, `:focus-visible`, `.cinf-skip`, `.cinf-container`.
+  - `vendor/fontawesome.min.css`: subset WOFF2 (Solid + Brands) en `@layer vendor` (solo páginas interiores).
+  - `layout/shell.css`: header minimalista (76px), header completo (68px sticky), drawer móvil, footer institucional con onda y botón flotante WhatsApp.
+  - `components/ui.css`: primitivas compartidas `.cinf-*` de páginas interiores.
+  - `components/icon-tiles.css`: tiles para logotipos reales de herramientas.
+  - `pages/{home,catalog,pricing,editorial}.css`: estilos específicos por vista.
+* **JavaScript Modular ES (`assets/js/`)**:
+  - `app.entry.js`: punto de entrada único.
+  - `config/site.config.js`: única fuente de verdad (navegación, horarios, teléfonos, sedes, redes).
+  - `utils/{dom,icons}.js`: utilidades puras y glifos SVG inline del shell.
+  - `components/{site-header,site-footer,whatsapp-fab}.js`: shell compartido de las 10 páginas.
+  - `features/{course-catalog,copy-code,hash-accordion}.js`: interactividad progresiva.
+* **Auditoría obligatoria antes de desplegar**: ejecutar `node scripts/verify-architecture.mjs`.
+* **Versión de caché**: al modificar CSS o JS, subir su parámetro `?v=` en las páginas que los cargan.
 
 ---
 
-## 🧭 3. Estándar de Cabecera (Header Compacto 68px)
+## 🧭 3. Estándar de Cabecera y Pie de Página
 
-1. **Dimensiones**: Altura fija de **68px** (tanto en cabecera superior como en flotante *sticky*) con logotipo USS CINF (42px) y separador vertical de 1px.
-2. **Navegación en una sola fila (`flex-wrap: nowrap`)**:
-   - **Inicio**: Portada Principal, Sobre el CINF, Sedes y Horarios.
-   - **Nosotros**: Quiénes Somos, Plana Docente, Testimonios, Preguntas Frecuentes.
-   - **Acreditación**: Ruta PROTECH XP, Plan Tradicional, Programa GEX, Tarifas.
-   - **Cursos**: Word 365, Excel 365, Power BI, AutoCAD, MOS, Ver Catálogo.
-   - **Trámites & Soporte**: Mesa de Tickets CINF, Chatbot Asistente, Guía de Pagos, Mesa de Partes USS.
-   - **Contacto**: Contacto y Sedes.
-3. **Desplegador Blanco de Alto Contraste**: Fondo blanco puro (`#ffffff`), borde superior azul USS (`#073299`), texto slate `#1e293b`, hover `#f0f7ff` y flechas chevron nativas en CSS (sin caracteres rotos).
-4. **Columna Derecha Limpia**: Buscador modal (`search-toggler`) + Bloque WhatsApp CINF directo (`+51 986 724 506`). Sin botones redundantes.
+1. **Portada (`index.html`)**: Header minimalista sticky de **76px** (`data-cinf-header="minimal"`) solo con el logotipo oficial USS + botón flotante WhatsApp (`data-wa-fab="true"`) + footer institucional con onda gris (`data-wave="soft" data-trademark="true"`).
+2. **Páginas interiores (9 páginas)**: Header institucional sticky de **68px** (`data-cinf-header="full"`) con logotipo CINF USS, navegación en una sola fila (visible desde `900px` para soportar zoom 125%–150%), desplegables accesibles por `:hover` y `:focus-within`, WhatsApp directo, botón Portal GEX y drawer móvil accesible + footer con onda blanca (`data-wave="white"`).
+3. **Fuente única**: cualquier cambio de menú, horario o contacto se realiza únicamente en `assets/js/config/site.config.js`.
 
 ---
 
-## 🖼️ 4. Inventario de Imágenes
-
-Las imágenes de la plantilla original ya se eliminaron. Todas las que quedan son académicas o tecnológicas.
+## 🖼️ 4. Inventario de Imágenes y Tipografías
 
 | Carpeta | Contenido |
 |---|---|
 | `assets/images/cinf/` | SVG propios: íconos de cursos (`curso-*.svg`), ilustraciones de cabecera (`ilustracion-*.svg`), patrón de circuito y motivo del pie de página. |
-| `assets/images/tech/` | Logotipos e íconos tecnológicos (Microsoft, Cisco, chatbot, nube). |
+| `assets/images/logos/` | Logotipos reales a todo color de herramientas (`autocad`, `cisco`, `docx`, `power-bi`, `whatsapp`, `xlsx`, `zoom`) y `icons-credits.json`. |
+| `assets/images/tech/` | Logotipos e íconos tecnológicos (`microsoft-logo.svg`, `cisco-logo.svg`, `tech-certification-badge.svg`). |
 | `assets/images/main-slider/` | `banner-1..3.jpg`: fondos de cabecera de Noticias, Equipo y Catálogo. |
-| `assets/images/resource/` | Fotos de contenido (`service-1..4`, `feature-image-1..3`, `image-1..2`, `blog-1..2`), `about.jpg` y retratos del equipo (`team-1..4.jpg`). |
+| `assets/images/resource/` | Fotos activas de portada, servicios, FAQ, tarifas, blog y equipo (`team-1..4.jpg`). |
 | `assets/images/gallery/` | `gallery-1..4.jpg`: entornos de aprendizaje de Nosotros. |
+| `assets/media/fonts/` | 8 archivos `.woff2` optimizados (`Inter`, `Oswald`, `Playfair Display`, `FA5 Solid + Brands`). |
 
-Para regenerar o mejorar una imagen, usa los prompts de [`docs/prompts-imagenes-nano-banana.md`](docs/prompts-imagenes-nano-banana.md) y guarda el resultado con el mismo nombre de archivo: no hay que tocar el HTML.
+Para regenerar o mejorar una imagen, usa los prompts de [`docs/prompts-imagenes-nano-banana.md`](docs/prompts-imagenes-nano-banana.md) y guarda el resultado con el mismo nombre de archivo.
 
 Pendientes de imagen:
-
 * Reemplazar `gallery-1..4.jpg` por fotografías reales de los laboratorios.
-* Regenerar `feature-image-3.jpg` (el certificado muestra un nombre inventado).
+* Regenerar `feature-image-3.jpg` si se requiere reemplazar el certificado ilustrativo.
 * Unificar el fondo y el encuadre de `team-1..4.jpg`.
 
 ---
@@ -104,6 +99,7 @@ Pendientes de imagen:
 ---
 
 ## 📞 6. Canales de Contacto Oficiales
+
 * **WhatsApp Oficial CINF:** `+51 986 724 506` (`https://wa.me/51986724506`)
 * **Central Telefónica:** `(074) 481610`
 * **Correo Institucional:** `centro.informatica@uss.edu.pe`
@@ -115,13 +111,12 @@ Pendientes de imagen:
 
 ## 📋 7. Checklist de Tareas del Proyecto
 
-- [x] Estructura estática limpia HTML5/CSS/JS (cero React, cero Next.js).
-- [x] Header compacto de una sola fila, igual en las 10 páginas.
-- [x] Hojas de estilo con nombres semánticos (sin hashes de compilación).
-- [x] Contenido oficial del CINF en las 9 páginas interiores.
-- [x] Eliminadas las imágenes y referencias de la plantilla original.
-- [x] Estilos y scripts fuera del HTML.
+- [x] Estructura estática limpia HTML5/CSS/JS (cero React, cero Next.js, cero dependencias).
+- [x] Arquitectura CSS por capas (`@layer`) con 0 `!important` y eliminación total de bundles heredados (Bootstrap/ThemeForest/Swiper/jQuery UI).
+- [x] Arquitectura JS con ES Modules nativos y shell compartido (header, drawer, footer, WhatsApp FAB) desde `site.config.js`.
+- [x] Optimización de fuentes locales WOFF2 (9.8 MB → ~408 KB) y limpieza de assets huérfanos.
+- [x] Verificador automatizado de arquitectura y contrato de proxy (`scripts/verify-architecture.mjs`).
 - [ ] Reemplazar la galería por fotografías reales de los laboratorios.
 - [ ] Reemplazar los textos referenciales de `testmonial.html` por testimonios autorizados.
 - [ ] Validar con Jefatura la misión, la visión y los canales de pago publicados.
-- [ ] Corregir el enlace de YouTube del pie de página (hoy responde 404).
+- [ ] Corregir el enlace de YouTube del pie de página en `assets/js/config/site.config.js` (hoy responde 404).
