@@ -73,11 +73,11 @@ export const SITE_CONFIG = Object.freeze({
       label: 'Acreditación',
       href: 'service.html',
       children: [
-        {
+        /* {
           strongPrefix: 'Programa GEX',
           label: ' (Adultos que Trabajan)',
           href: '/gex',
-        },
+        }, */
         { label: 'Ruta PROTECH XP (Word & Excel)', href: 'service-details.html' },
         { label: 'Plan Tradicional (Computación II y III)', href: 'service.html' },
         {
@@ -103,7 +103,7 @@ export const SITE_CONFIG = Object.freeze({
       href: '/tickets',
       external: true,
       children: [
-        { strongPrefix: 'Portal GEX', label: ' Computación', href: '/gex' },
+        // { strongPrefix: 'Portal GEX', label: ' Computación', href: '/gex' },
         {
           strongPrefix: 'Asistente de Consultas',
           label: ' 24/7',
