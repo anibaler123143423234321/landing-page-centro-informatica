@@ -14,6 +14,7 @@ import { mountWhatsAppFab } from './components/whatsapp-fab.js';
 import { initCourseCatalog } from './features/course-catalog.js';
 import { initCopyButtons } from './features/copy-code.js';
 import { initHashAccordion } from './features/hash-accordion.js';
+import { initLandingConfig } from './features/landing-config.js';
 
 function bootstrap() {
   // 1. Shell institucional compartido (header, footer y WhatsApp flotante opcional)
@@ -25,6 +26,7 @@ function bootstrap() {
   initCourseCatalog();
   initCopyButtons();
   initHashAccordion();
+  initLandingConfig();
 }
 
 if (document.readyState === 'loading') {

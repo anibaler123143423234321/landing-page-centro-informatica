@@ -57,9 +57,11 @@
                     </h1>
                 </header>
 
-                <div class="cinf-portal__grid">
+                <div id="cinf-landing-aviso" class="cinf-landing-aviso" role="status" hidden></div>
+
+                <div class="cinf-portal__grid" data-cols="2">
                     <!-- Tarjeta 1: Asistente de Consultas CINF -->
-                    <article class="cinf-service-card">
+                    <article class="cinf-service-card" data-cinf-card="asistente">
                         <div class="cinf-service-card__media">
                             <a href="/chatbot" target="_blank" rel="noopener noreferrer"
                                 title="Abrir el Asistente de Consultas CINF">
@@ -98,8 +100,8 @@
                         </div>
                     </article>
 
-                    <!-- Tarjeta 2: Gente con Experiencia (GEX) - comentada temporalmente
-                    <article class="cinf-service-card">
+                    <!-- Tarjeta 2: Gente con Experiencia (GEX) - visibilidad controlada desde el panel admin -->
+                    <article class="cinf-service-card" data-cinf-card="gex" hidden>
                         <div class="cinf-service-card__media">
                             <a href="/gex" title="Ingresar a Experiencia Laboral (GEX)">
                                 <img src="assets/images/resource/feature-image-3.jpg"
@@ -130,10 +132,9 @@
                             </a>
                         </div>
                     </article>
-                    -->
 
                     <!-- Tarjeta 3: Consulta de Cursos y Horarios -->
-                    <article class="cinf-service-card">
+                    <article class="cinf-service-card" data-cinf-card="cursos">
                         <div class="cinf-service-card__media">
                             <a href="/consulta-cursos" title="Consultar cursos y horarios disponibles">
                                 <img src="assets/images/resource/feature-cursos.jpg"
