@@ -137,7 +137,9 @@
 
   .cinf-tools__row {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 12px;
   }
 
@@ -183,6 +185,7 @@
 
     .cinf-portal__grid {
       grid-template-columns: minmax(0, 1fr);
+      max-width: 440px;
       gap: 20px;
     }
   }
