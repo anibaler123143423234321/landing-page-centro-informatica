@@ -84,6 +84,11 @@
       border-color var(--cinf-duration) var(--cinf-ease);
   }
 
+  .cinf-service-card[hidden],
+  .cinf-landing-aviso[hidden] {
+    display: none;
+  }
+
   .cinf-service-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--cinf-shadow-hover);
