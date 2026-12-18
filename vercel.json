@@ -25,6 +25,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://informatica-uss.vercel.app/api/$1" },
     { "source": "/gex", "destination": "https://uss-gex.vercel.app/gex" },
     { "source": "/gex/(.*)", "destination": "https://uss-gex.vercel.app/gex/$1" },
     { "source": "/chatbot", "destination": "https://informatica-uss.vercel.app/chatbot" },
