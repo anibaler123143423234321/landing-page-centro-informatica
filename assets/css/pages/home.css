@@ -15,6 +15,27 @@
     margin-bottom: 24px;
   }
 
+  /* Animaciones semánticas de entrada y micro-interacciones */
+  @keyframes cinf-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes cinf-ai-sparkle {
+    0%, 100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.12) rotate(6deg);
+    }
+  }
+
   .cinf-portal__eyebrow {
     display: inline-block;
     font-family: var(--cinf-accent-serif);
@@ -24,6 +45,7 @@
     line-height: 1.25;
     color: var(--cinf-orange);
     margin-bottom: 6px;
+    animation: cinf-fade-up 420ms var(--cinf-ease) backwards;
   }
 
   .cinf-portal__title {
@@ -34,6 +56,7 @@
     color: var(--cinf-navy);
     letter-spacing: -0.01em;
     text-wrap: balance;
+    animation: cinf-fade-up 460ms var(--cinf-ease) 70ms backwards;
   }
 
   .cinf-landing-aviso {
@@ -79,18 +102,24 @@
     border: 1px solid var(--cinf-line);
     border-radius: var(--cinf-radius);
     box-shadow: var(--cinf-shadow);
+    animation: cinf-fade-up 500ms var(--cinf-ease) backwards;
     transition: transform var(--cinf-duration) var(--cinf-ease),
       box-shadow var(--cinf-duration) var(--cinf-ease),
       border-color var(--cinf-duration) var(--cinf-ease);
   }
+
+  .cinf-service-card:nth-child(1) { animation-delay: 80ms; }
+  .cinf-service-card:nth-child(2) { animation-delay: 160ms; }
+  .cinf-service-card:nth-child(3) { animation-delay: 240ms; }
 
   .cinf-service-card[hidden],
   .cinf-landing-aviso[hidden] {
     display: none;
   }
 
-  .cinf-service-card:hover {
-    transform: translateY(-2px);
+  .cinf-service-card:hover,
+  .cinf-service-card:focus-within {
+    transform: translateY(-4px);
     box-shadow: var(--cinf-shadow-hover);
     border-color: var(--cinf-tint-border);
   }
@@ -173,8 +202,13 @@
   }
 
   .cinf-tools__row > .ic-tile {
-    transition: box-shadow var(--cinf-duration) var(--cinf-ease);
+    transition: transform var(--cinf-duration) var(--cinf-ease),
+      box-shadow var(--cinf-duration) var(--cinf-ease);
   }
+
+  .cinf-tools__row > .ic-tile:nth-child(2) { transition-delay: 35ms; }
+  .cinf-tools__row > .ic-tile:nth-child(3) { transition-delay: 70ms; }
+  .cinf-tools__row > .ic-tile:nth-child(4) { transition-delay: 105ms; }
 
   .cinf-tools__row > .cinf-ai-tile {
     color: var(--cinf-blue);
@@ -183,6 +217,12 @@
   .cinf-tools__row > .cinf-ai-tile .ic-svg {
     width: 26px;
     height: 26px;
+    transition: transform var(--cinf-duration) var(--cinf-ease);
+  }
+
+  .cinf-service-card:hover .cinf-ai-tile .ic-svg,
+  .cinf-service-card:focus-within .cinf-ai-tile .ic-svg {
+    animation: cinf-ai-sparkle 1.4s var(--cinf-ease) infinite;
   }
 
   .cinf-tools:hover {
@@ -190,6 +230,7 @@
   }
 
   .cinf-tools:hover .ic-tile {
+    transform: translateY(-3px) scale(1.04);
     box-shadow: inset 0 0 0 1px var(--line-strong), 0 4px 10px rgba(0, 43, 73, 0.08);
   }
 
@@ -222,16 +263,27 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .cinf-portal__eyebrow,
+    .cinf-portal__title,
+    .cinf-service-card,
+    .cinf-service-card:hover .cinf-ai-tile .ic-svg,
+    .cinf-service-card:focus-within .cinf-ai-tile .ic-svg {
+      animation: none;
+    }
+
     .cinf-service-card,
     .cinf-service-card__media img,
     .cinf-tools,
-    .cinf-tools__row > .ic-tile {
+    .cinf-tools__row > .ic-tile,
+    .cinf-tools__row > .cinf-ai-tile .ic-svg {
       transition: none;
     }
 
     .cinf-service-card:hover,
+    .cinf-service-card:focus-within,
     .cinf-service-card:hover .cinf-service-card__media img,
     .cinf-tools:hover,
+    .cinf-tools:hover .ic-tile,
     .cinf-tools:active {
       transform: none;
     }
